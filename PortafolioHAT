@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hillary Arango — Diseñadora Gráfica & Estratega Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --magenta: #E900FF;
+    --magenta-dim: rgba(233,0,255,0.15);
+    --magenta-glow: rgba(233,0,255,0.4);
+    --purple: #7B2FBE;
+    --purple-light: #9D4EDD;
+    --black: #080808;
+    --dark: #0E0E0E;
+    --dark2: #141414;
+    --white: #FFFFFF;
+    --gray: rgba(255,255,255,0.6);
+    --gray-dim: rgba(255,255,255,0.1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--magenta); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(233,0,255,0.1);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-size: 1.1rem; font-weight: 800; letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--magenta); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--magenta); }
+  .nav-cta {
+    background: var(--magenta); color: var(--white);
+    padding: 0.6rem 1.5rem; border-radius: 100px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.05em; transition: all 0.3s;
+    box-shadow: 0 0 20px var(--magenta-glow);
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 35px var(--magenta-glow); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('bg1.jpg');
+    background-size: cover; background-position: center;
+    opacity: 0.35; z-index: 0;
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.4) 50%, rgba(8,8,8,0.9) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 4rem 3rem 4rem 6rem;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--magenta-dim); border: 1px solid rgba(233,0,255,0.3);
+    color: var(--magenta); padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-tag::before { content: '⚡'; }
+  .hero-h1 {
+    font-size: clamp(2.8rem, 4vw, 4.2rem);
+    font-weight: 800; line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+  .hero-h1 em {
+    font-style: normal; color: var(--magenta);
+    text-shadow: 0 0 30px var(--magenta-glow);
+  }
+  .hero-sub {
+    font-size: 1rem; color: var(--gray); line-height: 1.7;
+    max-width: 480px; margin: 1.5rem 0 2.5rem;
+    font-weight: 400;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--magenta); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    transition: all 0.3s; box-shadow: 0 0 25px var(--magenta-glow);
+    letter-spacing: 0.03em;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 45px var(--magenta-glow); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--magenta); color: var(--magenta); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--gray-dim);
+  }
+  .stat-num {
+    font-size: 1.8rem; font-weight: 800; color: var(--magenta);
+    text-shadow: 0 0 20px var(--magenta-glow);
+  }
+  .stat-label { font-size: 0.75rem; color: var(--gray); font-weight: 500; margin-top: 0.1rem; }
+
+  .hero-photo {
+    position: relative; z-index: 2;
+    display: flex; align-items: flex-end; justify-content: center;
+    height: 100vh; padding-bottom: 0;
+  }
+  .hero-photo img {
+    height: 92vh; width: auto;
+    object-fit: cover; object-position: top center;
+    display: block;
+    filter: drop-shadow(-20px 0 60px rgba(233,0,255,0.3));
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+  .hero-photo::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 300px;
+    background: linear-gradient(to bottom, transparent, var(--black));
+    z-index: 3;
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 6rem 6rem; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--magenta); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before { content: '—'; opacity: 0.5; }
+  h2 {
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 800;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  h2 span { color: var(--magenta); }
+  .section-intro { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 600px; }
+
+  /* ── SOBRE MÍ ── */
+  #sobre-mi {
+    background: var(--dark);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+    position: relative; overflow: hidden;
+  }
+  #sobre-mi::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(233,0,255,0.08) 0%, transparent 70%);
+  }
+  .sobre-text { position: relative; z-index: 1; }
+  .sobre-text p { color: var(--gray); line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .sobre-text p strong { color: var(--white); font-weight: 700; }
+  .badges {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem;
+  }
+  .badge {
+    background: var(--magenta-dim); border: 1px solid rgba(233,0,255,0.25);
+    color: var(--white); padding: 0.5rem 1.1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em;
+    transition: all 0.3s;
+  }
+  .badge:hover { background: rgba(233,0,255,0.25); border-color: var(--magenta); }
+  .sobre-visual { position: relative; }
+  .sobre-card {
+    background: var(--dark2); border: 1px solid var(--gray-dim);
+    border-radius: 1.5rem; padding: 2rem; position: relative;
+    overflow: hidden;
+  }
+  .sobre-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+  }
+  .ventaja-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem 0; border-bottom: 1px solid var(--gray-dim);
+  }
+  .ventaja-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ventaja-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: var(--magenta-dim); display: flex; align-items: center;
+    justify-content: center; font-size: 1.1rem;
+    border: 1px solid rgba(233,0,255,0.2);
+  }
+  .ventaja-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .ventaja-desc { color: var(--gray); font-size: 0.8rem; line-height: 1.5; }
+
+  /* ── SERVICIOS ── */
+  #servicios { background: var(--black); }
+  .servicios-header { margin-bottom: 3rem; }
+  .servicios-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .servicio-card {
+    background: var(--dark2); border: 1px solid var(--gray-dim);
+    border-radius: 1.25rem; padding: 2rem;
+    transition: all 0.4s; position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .servicio-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 1.25rem;
+    background: linear-gradient(135deg, rgba(233,0,255,0.06) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .servicio-card:hover { transform: translateY(-6px); border-color: rgba(233,0,255,0.35); }
+  .servicio-card:hover::before { opacity: 1; }
+  .servicio-num {
+    font-size: 0.7rem; font-weight: 800; color: var(--magenta);
+    letter-spacing: 0.15em; margin-bottom: 1rem; opacity: 0.7;
+  }
+  .servicio-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .servicio-title { font-size: 1rem; font-weight: 800; margin-bottom: 0.6rem; }
+  .servicio-desc { color: var(--gray); font-size: 0.82rem; line-height: 1.65; }
+
+  /* ── CASOS DE ÉXITO ── */
+  #casos { background: var(--dark); }
+  .casos-header { margin-bottom: 3rem; }
+  .casos-filter {
+    display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: transparent; border: 1px solid var(--gray-dim);
+    color: var(--gray); padding: 0.5rem 1.25rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+    font-family: 'Manrope', sans-serif; letter-spacing: 0.05em;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--magenta-dim); border-color: var(--magenta);
+    color: var(--white);
+  }
+  .casos-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .caso-card {
+    border-radius: 1rem; overflow: hidden; position: relative;
+    aspect-ratio: 4/3; cursor: pointer;
+    transition: transform 0.4s;
+  }
+  .caso-card.tall { aspect-ratio: 3/4; }
+  .caso-card:hover { transform: scale(1.02); }
+  .caso-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s;
+  }
+  .caso-card:hover img { transform: scale(1.08); }
+  .caso-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.3) 50%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.5rem; opacity: 0; transition: opacity 0.3s;
+  }
+  .caso-card:hover .caso-overlay { opacity: 1; }
+  .caso-cat {
+    font-size: 0.68rem; font-weight: 700; color: var(--magenta);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .caso-title { font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+  .caso-client { font-size: 0.78rem; color: var(--gray); margin-top: 0.2rem; }
+
+  /* ── HERRAMIENTAS ── */
+  #herramientas { background: var(--black); }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
+    margin-top: 3rem;
+  }
+  .tool-item {
+    background: var(--dark2); border: 1px solid var(--gray-dim);
+    border-radius: 1rem; padding: 1.5rem 1rem; text-align: center;
+    transition: all 0.3s;
+  }
+  .tool-item:hover { border-color: rgba(233,0,255,0.4); transform: translateY(-4px); }
+  .tool-item img { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; }
+  .tool-name { font-size: 0.75rem; color: var(--gray); margin-top: 0.6rem; font-weight: 600; }
+
+  /* ── CONTACTO ── */
+  #contacto {
+    background: var(--dark);
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  #contacto::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(233,0,255,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .contacto-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  #contacto h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 1rem; }
+  .contacto-quote {
+    color: var(--gray); font-size: 1rem; line-height: 1.7;
+    margin-bottom: 3rem; font-style: italic;
+  }
+  .contacto-links {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-btn {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--dark2); border: 1px solid var(--gray-dim);
+    color: var(--white); text-decoration: none;
+    padding: 0.85rem 1.5rem; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 600; transition: all 0.3s;
+  }
+  .contact-btn:hover { border-color: var(--magenta); color: var(--magenta); transform: translateY(-3px); }
+  .contact-btn.primary {
+    background: var(--magenta); border-color: var(--magenta);
+    box-shadow: 0 0 25px var(--magenta-glow);
+  }
+  .contact-btn.primary:hover { color: var(--white); box-shadow: 0 0 45px var(--magenta-glow); }
+  .contacto-info {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    padding-top: 2.5rem; border-top: 1px solid var(--gray-dim);
+    color: var(--gray); font-size: 0.82rem;
+  }
+  .contacto-info strong { color: var(--white); display: block; margin-bottom: 0.2rem; font-size: 0.85rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); padding: 2rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--gray-dim); font-size: 0.78rem; color: var(--gray);
+  }
+  footer strong { color: var(--magenta); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+  .fade-up-delay-5 { transition-delay: 0.5s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; }
+    .hero-content { padding: 3rem 1.5rem 2rem; }
+    .hero-photo { height: 50vh; }
+    .hero-photo img { height: 100%; }
+    #sobre-mi { grid-template-columns: 1fr; gap: 3rem; }
+    .servicios-grid { grid-template-columns: 1fr 1fr; }
+    .casos-grid { grid-template-columns: 1fr 1fr; }
+    .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .servicios-grid { grid-template-columns: 1fr; }
+    .casos-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Hillary <span>Arango</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#casos">Portafolio</a></li>
+    <li><a href="#herramientas">Herramientas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/573115635653" target="_blank" class="nav-cta">Hablemos</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag fade-up">Cali, Colombia · Disponible para proyectos</div>
+    <h1 class="hero-h1 fade-up fade-up-delay-1">
+      No diseño bonito.<br>
+      Diseño para que<br>
+      <em>tu marca venda.</em>
+    </h1>
+    <p class="hero-sub fade-up fade-up-delay-2">
+      Comunicación visual, fotografía y contenido digital potenciado con IA. 
+      Estrategia + diseño + fotografía + video + publicación: el flujo completo, una sola persona.
+    </p>
+    <div class="hero-buttons fade-up fade-up-delay-3">
+      <a href="#casos" class="btn-primary">Ver portafolio</a>
+      <a href="#contacto" class="btn-secondary">Trabajemos juntos →</a>
+    </div>
+    <div class="hero-stats fade-up fade-up-delay-4">
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div>
+        <div class="stat-num">+100</div>
+        <div class="stat-label">Asistentes en eventos</div>
+      </div>
+      <div>
+        <div class="stat-num">B2B</div>
+        <div class="stat-label">Marcas posicionadas</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="Hilla3.jpg" alt="Hillary Arango">
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <div class="sobre-text">
+    <div class="section-tag fade-up">Sobre mí</div>
+    <h2 class="fade-up fade-up-delay-1">Soy Hillary <span>Arango</span></h2>
+    <div class="fade-up fade-up-delay-2">
+      <p>Comunicadora, diseñadora gráfica y estratega de contenido digital. <strong>Construyo identidad visual y contenido que las marcas necesitan para destacar en redes y conectar con su audiencia.</strong></p>
+      <p>Mezclo diseño, fotografía, video e inteligencia artificial para entregar resultados más rápido, sin perder calidad.</p>
+      <p>No vengo solo del diseño: vengo de la comunicación. Eso significa que entiendo <strong>qué decir, cómo decirlo</strong> y cómo hacer que la gente se detenga a mirar.</p>
+    </div>
+    <div class="badges fade-up fade-up-delay-3">
+      <span class="badge">📍 Cali, Colombia</span>
+      <span class="badge">🎓 Tecnóloga en Diseño Gráfico</span>
+      <span class="badge">📡 Técnica en Comunicación</span>
+      <span class="badge">🤖 IA Aplicada</span>
+      <span class="badge">🎥 Producción Audiovisual</span>
+    </div>
+  </div>
+  <div class="sobre-visual fade-up fade-up-delay-2">
+    <div class="sobre-card">
+      <div class="ventaja-item">
+        <div class="ventaja-icon">🎯</div>
+        <div>
+          <div class="ventaja-title">Visión estratégica</div>
+          <div class="ventaja-desc">He posicionado marcas B2B en LinkedIn y dirigido la imagen visual de eventos para más de 100 asistentes.</div>
+        </div>
+      </div>
+      <div class="ventaja-item">
+        <div class="ventaja-icon">🎨</div>
+        <div>
+          <div class="ventaja-title">Dominio técnico completo</div>
+          <div class="ventaja-desc">Desde la estrategia hasta la publicación: diseño, fotografía gastronómica, video, impresión y redes sociales.</div>
+        </div>
+      </div>
+      <div class="ventaja-item">
+        <div class="ventaja-icon">🤖</div>
+        <div>
+          <div class="ventaja-title">IA como ventaja competitiva</div>
+          <div class="ventaja-desc">Uso herramientas de inteligencia artificial para multiplicar la productividad sin sacrificar la dirección creativa.</div>
+        </div>
+      </div>
+      <div class="ventaja-item">
+        <div class="ventaja-icon">📸</div>
+        <div>
+          <div class="ventaja-title">Fotografía gastronómica</div>
+          <div class="ventaja-desc">Dirección de arte, composición y postproducción para que tu producto se vea irresistible.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-header">
+    <div class="section-tag fade-up">Servicios</div>
+    <h2 class="fade-up fade-up-delay-1">Lo que puedo <span>hacer por ti</span></h2>
+    <p class="section-intro fade-up fade-up-delay-2">Cinco especialidades, una sola persona que entiende el negocio detrás de cada pieza.</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card fade-up fade-up-delay-1">
+      <div class="servicio-num">01</div>
+      <span class="servicio-icon">🎨</span>
+      <div class="servicio-title">Identidad visual y diseño gráfico</div>
+      <div class="servicio-desc">Logos, manuales de marca, papelería, piezas para redes, flyers, portafolios e identidad para eventos.</div>
+    </div>
+    <div class="servicio-card fade-up fade-up-delay-2">
+      <div class="servicio-num">02</div>
+      <span class="servicio-icon">📸</span>
+      <div class="servicio-title">Fotografía profesional</div>
+      <div class="servicio-desc">Especializada en gastronomía, producto y branding. Dirección de arte, composición y postproducción incluidas.</div>
+    </div>
+    <div class="servicio-card fade-up fade-up-delay-3">
+      <div class="servicio-num">03</div>
+      <span class="servicio-icon">📱</span>
+      <div class="servicio-title">Contenido y estrategia digital</div>
+      <div class="servicio-desc">Diseño y copy para LinkedIn, Instagram y campañas. Posicionamiento de marca personal y corporativa.</div>
+    </div>
+    <div class="servicio-card fade-up fade-up-delay-4">
+      <div class="servicio-num">04</div>
+      <span class="servicio-icon">🎬</span>
+      <div class="servicio-title">Producción audiovisual</div>
+      <div class="servicio-desc">Producción y postproducción de video para redes, reels, campañas y contenido corporativo.</div>
+    </div>
+    <div class="servicio-card fade-up fade-up-delay-5">
+      <div class="servicio-num">05</div>
+      <span class="servicio-icon">🤖</span>
+      <div class="servicio-title">IA aplicada al diseño y marketing</div>
+      <div class="servicio-desc">Generación de imágenes, optimización de flujos creativos y producción de contenido a escala con calidad profesional.</div>
+    </div>
+    <div class="servicio-card fade-up fade-up-delay-5" style="background: var(--magenta-dim); border-color: rgba(233,0,255,0.3);">
+      <div class="servicio-num">¿Tienes un proyecto?</div>
+      <span class="servicio-icon">⚡</span>
+      <div class="servicio-title">Hablemos</div>
+      <div class="servicio-desc" style="margin-bottom:1.2rem">Cuéntame qué necesitas y te digo cómo puedo ayudarte.</div>
+      <a href="https://wa.me/573115635653" target="_blank" class="btn-primary" style="display:inline-block;font-size:0.82rem;padding:0.6rem 1.3rem;">Escribir ahora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS DE ÉXITO -->
+<section id="casos">
+  <div class="casos-header">
+    <div class="section-tag fade-up">Portafolio</div>
+    <h2 class="fade-up fade-up-delay-1">Casos de <span>éxito</span></h2>
+    <p class="section-intro fade-up fade-up-delay-2">Trabajo real para marcas reales. Desde estrategia B2B corporativa hasta gastronomía y eventos.</p>
+    <div class="casos-filter fade-up fade-up-delay-3">
+      <button class="filter-btn active" onclick="filterCasos('all', this)">Todos</button>
+      <button class="filter-btn" onclick="filterCasos('corporativo', this)">Corporativo</button>
+      <button class="filter-btn" onclick="filterCasos('fotografia', this)">Fotografía</button>
+      <button class="filter-btn" onclick="filterCasos('flyer', this)">Flyers & Eventos</button>
+    </div>
+  </div>
+  <div class="casos-grid" id="casosGrid">
+
+    <!-- Open Group -->
+    <div class="caso-card fade-up fade-up-delay-1" data-cat="corporativo">
+      <img src="linkedin2.jpg" alt="LinkedIn Open Group">
+      <div class="caso-overlay">
+        <div class="caso-cat">Redes Sociales · B2B</div>
+        <div class="caso-title">Contenido LinkedIn</div>
+        <div class="caso-client">Open Group SAS</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-2" data-cat="corporativo">
+      <img src="Redes.jpg" alt="Redes Open Group">
+      <div class="caso-overlay">
+        <div class="caso-cat">Marketing Digital · B2B</div>
+        <div class="caso-title">Estrategia de contenido</div>
+        <div class="caso-client">Open Group SAS</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-3" data-cat="corporativo">
+      <img src="Portafolio.jpg" alt="Portafolio Open Group">
+      <div class="caso-overlay">
+        <div class="caso-cat">Diseño Gráfico · Corporativo</div>
+        <div class="caso-title">Portafolio de Productos y Servicios</div>
+        <div class="caso-client">Open Group SAS</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-1" data-cat="corporativo">
+      <img src="webinar.png" alt="Webinar RAMageddon">
+      <div class="caso-overlay">
+        <div class="caso-cat">Flyer · Evento Digital</div>
+        <div class="caso-title">Webinar RAMageddon</div>
+        <div class="caso-client">Open Group × Dell Technologies</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-2" data-cat="corporativo">
+      <img src="open_forum.jpg" alt="Open Forum 2025">
+      <div class="caso-overlay">
+        <div class="caso-cat">Identidad Visual · Evento</div>
+        <div class="caso-title">Open Forum 2025</div>
+        <div class="caso-client">Open Group SAS · Cartagena</div>
+      </div>
+    </div>
+
+    <!-- Fotografía -->
+    <div class="caso-card fade-up fade-up-delay-3" data-cat="fotografia">
+      <img src="aross_burger.jpg" alt="Aross de Fuego">
+      <div class="caso-overlay">
+        <div class="caso-cat">Fotografía Gastronómica</div>
+        <div class="caso-title">Hamburguesas artesanales</div>
+        <div class="caso-client">Aross de Fuego · Palmira</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-1" data-cat="fotografia">
+      <img src="astoria_coctel.jpg" alt="Café de Astoria cóctel">
+      <div class="caso-overlay">
+        <div class="caso-cat">Fotografía Gastronómica</div>
+        <div class="caso-title">Cócteles y bebidas</div>
+        <div class="caso-client">Café de Astoria · Cali</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-2" data-cat="fotografia">
+      <img src="astoria_ambiente.jpg" alt="Café de Astoria ambiente">
+      <div class="caso-overlay">
+        <div class="caso-cat">Fotografía de Ambiente</div>
+        <div class="caso-title">Experiencia gastronómica</div>
+        <div class="caso-client">Café de Astoria · Cali</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-3" data-cat="fotografia">
+      <img src="tolis_food.jpg" alt="Tolis food">
+      <div class="caso-overlay">
+        <div class="caso-cat">Fotografía Gastronómica</div>
+        <div class="caso-title">Patacón y especialidades</div>
+        <div class="caso-client">Tolis · Palmira</div>
+      </div>
+    </div>
+
+    <!-- Flyers -->
+    <div class="caso-card fade-up fade-up-delay-1" data-cat="flyer">
+      <img src="tolis_flyer1.jpg" alt="Tolis Peca sin salir">
+      <div class="caso-overlay">
+        <div class="caso-cat">Flyer · Redes Sociales</div>
+        <div class="caso-title">Peca sin salir de casa</div>
+        <div class="caso-client">Tolis · Palmira</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-2" data-cat="flyer">
+      <img src="tolis_flyer2.jpg" alt="Tolis Estamos ON">
+      <div class="caso-overlay">
+        <div class="caso-cat">Flyer · Redes Sociales</div>
+        <div class="caso-title">Estamos ON</div>
+        <div class="caso-client">Tolis · Palmira</div>
+      </div>
+    </div>
+
+    <div class="caso-card fade-up fade-up-delay-3" data-cat="flyer">
+      <img src="deborondo.jpg" alt="De Borondo">
+      <div class="caso-overlay">
+        <div class="caso-cat">Flyer · Agencia de Viajes</div>
+        <div class="caso-title">Hotel Maguipí + Ballenas</div>
+        <div class="caso-client">De Borondo · Palmira</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section id="herramientas">
+  <div class="section-tag fade-up">Stack</div>
+  <h2 class="fade-up fade-up-delay-1">Herramientas y <span>tecnología</span></h2>
+  <p class="section-intro fade-up fade-up-delay-2">Adobe Creative Suite, herramientas de IA y plataformas digitales — el arsenal completo de una profesional del 2026.</p>
+  <div class="tools-grid fade-up fade-up-delay-3">
+    <div class="tool-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/120px-Adobe_Illustrator_CC_icon.svg.png" alt="Illustrator">
+      <div class="tool-name">Illustrator</div>
+    </div>
+    <div class="tool-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/120px-Adobe_Photoshop_CC_icon.svg.png" alt="Photoshop">
+      <div class="tool-name">Photoshop</div>
+    </div>
+    <div class="tool-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Adobe_Audition_CC_icon_%282020%29.svg/120px-Adobe_Audition_CC_icon_%282020%29.svg.png" alt="Audition">
+      <div class="tool-name">Audition</div>
+    </div>
+    <div class="tool-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Adobe_After_Effects_CC_icon.svg/120px-Adobe_After_Effects_CC_icon.svg.png" alt="After Effects">
+      <div class="tool-name">After Effects</div>
+    </div>
+    <div class="tool-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Canva_icon_2021.svg/120px-Canva_icon_2021.svg.png" alt="Canva">
+      <div class="tool-name">Canva</div>
+    </div>
+    <div class="tool-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Notion-logo.svg/120px-Notion-logo.svg.png" alt="CapCut">
+      <div class="tool-name">CapCut</div>
+    </div>
+    <div class="tool-item" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border-color: rgba(233,0,255,0.3);">
+      <div style="width:48px;height:48px;background:#E900FF;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.3rem;">✳️</div>
+      <div class="tool-name" style="color: #E900FF;">Claude AI</div>
+    </div>
+    <div class="tool-item" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border-color: rgba(233,0,255,0.3);">
+      <div style="width:48px;height:48px;background:#10a37f;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.3rem;">🤖</div>
+      <div class="tool-name" style="color: #10a37f;">ChatGPT</div>
+    </div>
+    <div class="tool-item">
+      <div style="width:48px;height:48px;background:#FF0000;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.3rem;">🔴</div>
+      <div class="tool-name">Fiverr</div>
+    </div>
+    <div class="tool-item">
+      <div style="width:48px;height:48px;background:#FFE01B;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.3rem;">🐒</div>
+      <div class="tool-name">Mailchimp</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-inner">
+    <div class="section-tag fade-up" style="justify-content:center;">Hablemos</div>
+    <h2 class="fade-up fade-up-delay-1">
+      Si llegaste hasta acá,<br>ya sabes lo que puedo<br>hacer por <span>tu marca.</span>
+    </h2>
+    <p class="contacto-quote fade-up fade-up-delay-2">
+      "Las marcas no compiten por productos. Compiten por atención.<br>Yo diseño para ganarla."
+    </p>
+    <div class="contacto-links fade-up fade-up-delay-3">
+      <a href="https://wa.me/573115635653" target="_blank" class="contact-btn primary">
+        💬 WhatsApp
+      </a>
+      <a href="mailto:Hatcreativa@gmail.com" class="contact-btn">
+        ✉️ Email
+      </a>
+      <a href="https://www.linkedin.com/in/hillary-arango-tobón-633620203" target="_blank" class="contact-btn">
+        💼 LinkedIn
+      </a>
+    </div>
+    <div class="contacto-info fade-up fade-up-delay-4">
+      <div>
+        <strong>Teléfono</strong>
+        311 563 5653
+      </div>
+      <div>
+        <strong>Correo</strong>
+        Hatcreativa@gmail.com
+      </div>
+      <div>
+        <strong>Ciudad</strong>
+        Cali, Valle del Cauca
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 <strong>Hillary Arango</strong> — Todos los derechos reservados.</div>
+  <div>Diseño & comunicación desde <strong>Cali, Colombia 🇨🇴</strong></div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      nav.style.padding = '0.8rem 4rem';
+    } else {
+      nav.style.padding = '1.2rem 4rem';
+    }
+  });
+
+  // Portfolio filter
+  function filterCasos(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.caso-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1)';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>
